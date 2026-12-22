@@ -782,9 +782,7 @@ function FloorViewer({ data, visit, task, guide, actionLink, follow, mapRequest,
         </p>}
         {!fullscreen && actionLink}
       </div>
-      {hasAisle && (!showCameras || visit || previewDestination || monitorRoutes?.length) && <AisleMap layout={layout}
-        polygons={tilePolygons} cameraReports={cameraReports}
-        visit={visit} stop={guide} task={task} occupiedTiles={occupiedTiles}
+      {hasAisle && (!showCameras || visit || previewDestination || monitorRoutes?.length) && <AisleMap layout={layout} visit={visit} stop={guide} task={task} occupiedTiles={blockedTiles}
         anchorTile={layout.anchorTile} personAtCheckIn={!visit && data.anchor?.people === 1}
         follow={follow} workerName={workerName} workersByTile={workersByTile} monitorRoutes={monitorRoutes}
         conveyorSignals={showCameras ? null : conveyorSignals} onSelectCamera={openCamera} />}
